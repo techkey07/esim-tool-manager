@@ -24,7 +24,7 @@ def run_cli_scan(as_json: bool = False, dry_run: bool = False) -> int:
     """Executes headless terminal scan and prints comprehensive report."""
     cfg = ConfigurationManager()
     if dry_run:
-        cfg.set_dry_run(True)
+        cfg.set_runtime_dry_run(True)
 
     scanner = SystemScanner(config_manager=cfg)
     report = scanner.scan(progress_callback=lambda p, m: print(f"[{p:3d}%] {m}", file=sys.stderr))

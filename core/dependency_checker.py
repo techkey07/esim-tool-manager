@@ -137,8 +137,8 @@ class DependencyChecker:
         logger.info("Installing Python dependency: %s", spec)
 
         dry_run = self.config_mgr.is_dry_run()
-        cmd = [sys.executable, "-m", "pip", "install", spec]
-        result = run_command(cmd, timeout=120, dry_run=dry_run)
+        cmd = [sys.executable, "-m", "pip", "install", "--prefer-binary", "--no-warn-script-location", spec]
+        result = run_command(cmd, timeout=180, dry_run=dry_run)
 
         if result.success:
             logger.info("Successfully installed %s", spec)

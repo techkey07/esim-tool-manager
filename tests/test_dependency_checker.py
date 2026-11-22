@@ -29,3 +29,17 @@ def test_dependency_checker_outdated_package():
         status = checker.check_python_package("numpy", {"min_version": "1.20.0", "description": "NumPy"})
         assert status.status == "Outdated"
         assert status.installed_version == "1.0.0"
+
+
+def test_install_python_package_success():
+    checker = DependencyChecker()
+    mock_res = type("CommandResult", (), {"success": True, "stderr": "", "error": None})()
+    with patch("core.dependency_checker.run_command", return_value=mock_res):
+        assert checker.install_python_package("packaging", "21.0") is True
+
+
+def test_install_python_package_failure():
+    checker = DependencyChecker()
+    mock_res = type("CommandResult", (), {"success": False, "stderr": "Error", "error": "Failed"})()
+    with patch("core.dependency_checker.run_command", return_value=mock_res):
+        assert checker.install_python_package("fake_pkg", "1.0.0") is False

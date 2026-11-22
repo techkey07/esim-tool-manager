@@ -4,7 +4,9 @@ whisper-weight typography, and clear action CTA hierarchies.
 """
 
 import threading
+import webbrowser
 import tkinter.filedialog as fd
+import tkinter.messagebox as mb
 import customtkinter as ctk
 from typing import Dict, Any, Optional, Callable
 from gui.theme import (
@@ -278,32 +280,53 @@ class ToolManagementView(ctk.CTkScrollableFrame):
         }
 
     def _on_install_click(self, tool_id: str):
-        widgets = self.card_widgets.get(tool_id, {})
-        btn = widgets.get("btn_install")
-        msg_lbl = widgets.get("msg_lbl")
+        """Opens official verified download page directly in browser or runs automated installer."""
+        tool_data = self.detector.config_mgr.get_tools_definition().get(tool_id, {})
+        pkg_win = tool_data.get("packages", {}).get("windows", {})
+        official_page = pkg_win.get("official_page") or pkg_win.get("fallback_download_url")
 
-        if btn:
-            btn.configure(state="disabled", text="Installing...")
-        if msg_lbl:
-            msg_lbl.configure(text="Executing safe package installer in background...", text_color=COLOR_SLATE)
+        if official_page:
+            webbrowser.open(official_page)
+            widgets = self.card_widgets.get(tool_id, {})
+            msg_lbl = widgets.get("msg_lbl")
+            if msg_lbl:
+                msg_lbl.configure(
+                    text=f"✓ Opened official download page in browser. Once downloaded and installed/extracted, click 'Configure Path...' or 'Recheck'.",
+                    text_color=COLOR_INDIGO_INK
+                )
+            mb.showinfo(
+                "Opening Download Page",
+                f"Opening the official download page for {tool_data.get('name', tool_id)} in your browser:\n\n"
+                f"{official_page}\n\n"
+                f"Next Steps:\n"
+                f"1. Download and install/extract the package.\n"
+                f"   (e.g., extract Ngspice to C:\\Spice64)\n"
+                f"2. Return here and click 'Recheck' (or 'Configure Path...' if custom location)."
+            )
+        else:
+            widgets = self.card_widgets.get(tool_id, {})
+            btn = widgets.get("btn_install")
+            msg_lbl = widgets.get("msg_lbl")
 
-        def task():
-            def progress(pct, msg):
-                if msg_lbl:
-                    self.after(0, lambda: msg_lbl.configure(text=f"[{pct}%] {msg}"))
+            if btn:
+                btn.configure(state="disabled", text="Installing...")
+            if msg_lbl:
+                msg_lbl.configure(text="Executing safe package installer in background...", text_color=COLOR_SLATE)
 
-            res = self.install_mgr.install_tool(tool_id, progress_callback=progress)
-            self.after(0, lambda: self._on_install_finished(tool_id, res))
+            def task():
+                def progress(pct, msg):
+                    if msg_lbl:
+                        self.after(0, lambda: msg_lbl.configure(text=f"[{pct}%] {msg}"))
 
-        threading.Thread(target=task, daemon=True).start()
+                res = self.install_mgr.install_tool(tool_id, progress_callback=progress)
+                self.after(0, lambda: self._on_install_finished(tool_id, res))
+
+            threading.Thread(target=task, daemon=True).start()
 
     def _on_install_finished(self, tool_id: str, res):
+        self.refresh_tools()
         widgets = self.card_widgets.get(tool_id, {})
-        btn = widgets.get("btn_install")
         msg_lbl = widgets.get("msg_lbl")
-
-        if btn:
-            btn.configure(state="normal", text="Install Engine")
 
         if msg_lbl:
             if res.success:
@@ -311,21 +334,56 @@ class ToolManagementView(ctk.CTkScrollableFrame):
             else:
                 msg_lbl.configure(text=f"✕ {res.message}", text_color=STATUS_DANGER_TEXT)
 
-        self.refresh_tools()
+        if not res.success:
+            tool_data = self.detector.config_mgr.get_tools_definition().get(tool_id, {})
+            pkg_win = tool_data.get("packages", {}).get("windows", {})
+            official_page = pkg_win.get("official_page")
+            
+            prompt_msg = (
+                f"{res.message}\n\n"
+                f"Would you like to open the official download page in your browser now?"
+            )
+            if official_page and mb.askyesno("Open Download Website", prompt_msg):
+                webbrowser.open(official_page)
+            else:
+                mb.showwarning("Installation Notice", res.message)
+        else:
+            mb.showinfo("Installation Complete", res.message)
+
         if self.on_status_change:
             self.on_status_change()
 
     def _on_update_click(self, tool_id: str):
-        widgets = self.card_widgets.get(tool_id, {})
-        msg_lbl = widgets.get("msg_lbl")
-        if msg_lbl:
-            msg_lbl.configure(text="Updating engine in background...", text_color=COLOR_SLATE)
+        tool_data = self.detector.config_mgr.get_tools_definition().get(tool_id, {})
+        pkg_win = tool_data.get("packages", {}).get("windows", {})
+        official_page = pkg_win.get("official_page") or pkg_win.get("fallback_download_url")
 
-        def task():
-            res = self.update_mgr.update_tool(tool_id)
-            self.after(0, lambda: self._on_install_finished(tool_id, res))
+        if official_page:
+            webbrowser.open(official_page)
+            widgets = self.card_widgets.get(tool_id, {})
+            msg_lbl = widgets.get("msg_lbl")
+            if msg_lbl:
+                msg_lbl.configure(
+                    text=f"✓ Opened official download page in browser for updating {tool_data.get('name', tool_id)}.",
+                    text_color=COLOR_INDIGO_INK
+                )
+            mb.showinfo(
+                "Update in Browser",
+                f"Opening the official release page for {tool_data.get('name', tool_id)} in your browser:\n\n"
+                f"{official_page}\n\n"
+                f"Download the update, run the installer, and then click 'Recheck' here."
+            )
+        else:
+            widgets = self.card_widgets.get(tool_id, {})
+            msg_lbl = widgets.get("msg_lbl")
+            if msg_lbl:
+                msg_lbl.configure(text="Updating engine in background...", text_color=COLOR_SLATE)
 
-        threading.Thread(target=task, daemon=True).start()
+            def task():
+                res = self.update_mgr.update_tool(tool_id)
+                self.after(0, lambda: self._on_install_finished(tool_id, res))
+
+            threading.Thread(target=task, daemon=True).start()
 
     def _on_locate_click(self, tool_id: str):
         file_path = fd.askopenfilename(

@@ -38,6 +38,19 @@ def test_config_manager_reset_to_defaults():
         assert cfg.get_selected_esim_release() == "eSim v2.4"
 
 
+def test_runtime_dry_run_does_not_persist():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        cfg = ConfigurationManager(config_dir=tmpdir)
+        assert cfg.is_dry_run() is False
+        cfg.set_runtime_dry_run(True)
+        assert cfg.is_dry_run() is True
+        # Ensure setting on disk was not modified
+        assert cfg.get_setting("dry_run_mode") is False
+        # Reloading config fresh preserves False
+        cfg2 = ConfigurationManager(config_dir=tmpdir)
+        assert cfg2.is_dry_run() is False
+
+
 def test_validate_executable_path():
     with tempfile.NamedTemporaryFile(suffix=".exe", delete=False) as tf:
         tf.write(b"dummy")

@@ -1,7 +1,7 @@
 {
   "selected_esim_release": "eSim v2.4",
   "theme": "Dark",
-  "dry_run_mode": true,
+  "dry_run_mode": false,
   "log_level": "INFO",
   "custom_tool_paths": {},
   "auto_scan_on_startup": false,

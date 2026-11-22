@@ -49,6 +49,7 @@ class ConfigurationManager:
         self._tools_data: Dict[str, Any] = {}
         self._compat_data: Dict[str, Any] = {}
         self._settings_data: Dict[str, Any] = {}
+        self._runtime_dry_run: Optional[bool] = None
 
         self.load_all()
 
@@ -160,10 +161,16 @@ class ConfigurationManager:
         self.set_setting("selected_esim_release", release_name)
 
     def is_dry_run(self) -> bool:
+        if self._runtime_dry_run is not None:
+            return self._runtime_dry_run
         return bool(self._settings_data.get("dry_run_mode", False))
 
     def set_dry_run(self, enabled: bool) -> None:
         self.set_setting("dry_run_mode", enabled)
+
+    def set_runtime_dry_run(self, enabled: bool) -> None:
+        """Sets dry run mode in memory for this session without persisting to settings.json."""
+        self._runtime_dry_run = enabled
 
     def get_custom_tool_path(self, tool_id: str) -> Optional[str]:
         custom_paths = self._settings_data.get("custom_tool_paths", {})

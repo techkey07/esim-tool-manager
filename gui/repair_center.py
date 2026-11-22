@@ -268,11 +268,17 @@ class RepairCenterView(ctk.CTkScrollableFrame):
         self.btn_repair_all.configure(state="disabled", text="Repairing...")
 
         def task():
+            results = []
             for prop in self.proposals:
-                self.repair_mgr.execute_repair(prop, user_confirmed=True)
-            self.after(0, self.refresh_repairs)
-            if self.on_status_change:
-                self.after(0, self.on_status_change)
+                res = self.repair_mgr.execute_repair(prop, user_confirmed=True)
+                results.append(res)
+            def done():
+                self.refresh_repairs()
+                if self.on_status_change:
+                    self.on_status_change()
+                success_count = sum(1 for r in results if r.success)
+                mb.showinfo("Batch Repair Finished", f"Applied {success_count} of {len(results)} safe remediations.")
+            self.after(0, done)
 
         threading.Thread(target=task, daemon=True).start()
 

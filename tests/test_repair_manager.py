@@ -96,3 +96,40 @@ def test_repair_manager_execute_configure_path():
             assert res.success is True
             assert res.verified is True
             assert cfg.get_custom_tool_path("ngspice") == str(dummy_exe)
+
+
+def test_repair_manager_execute_install_python_package():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        cfg = ConfigurationManager(config_dir=tmpdir)
+        rm = RepairManager(config_manager=cfg)
+
+        prop = RepairProposal(
+            repair_id="install_python_numpy",
+            title="Install Missing Python Package 'numpy'",
+            problem_description="Missing numpy",
+            suggested_solution="Run pip install",
+            changes_preview="pip install numpy>=1.20.0",
+            severity="high",
+            action_type="install_python_package",
+            target_item="numpy",
+            target_data={"min_version": "1.20.0"}
+        )
+
+        mock_status = DependencyStatus(
+            name="numpy",
+            dep_type="python_package",
+            status="Installed",
+            installed_version="1.24.0",
+            required_version="1.20.0",
+            description="",
+            recommendation="",
+            can_auto_install=False
+        )
+
+        with patch.object(rm.dep_checker, "install_python_package", return_value=True) as mock_install, \
+             patch.object(rm.dep_checker, "check_python_package", return_value=mock_status):
+            res = rm.execute_repair(prop, user_confirmed=True)
+            assert res.success is True
+            assert res.verified is True
+            assert mock_install.called
+            assert "successfully installed" in res.message.lower()

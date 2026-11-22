@@ -28,8 +28,13 @@
       "packages": {
         "windows": {
           "winget_id": "Ngspice.Ngspice",
-          "fallback_download_url": "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/42/ngspice-42_64.zip/download",
-          "archive_subpath": "Spice64/bin/ngspice.exe"
+          "fallback_download_url": "https://downloads.sourceforge.net/project/ngspice/ng-spice-rework/old-releases/42/ngspice-42_64.7z",
+          "fallback_download_urls": [
+            "https://downloads.sourceforge.net/project/ngspice/ng-spice-rework/old-releases/42/ngspice-42_64.7z",
+            "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/old-releases/42/ngspice-42_64.7z/download"
+          ],
+          "archive_subpath": "Spice64/bin/ngspice.exe",
+          "official_page": "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/old-releases/42/"
         },
         "debian": "ngspice",
         "fedora": "ngspice",
@@ -62,7 +67,8 @@
       ],
       "packages": {
         "windows": {
-          "winget_id": "KiCad.KiCad"
+          "winget_id": "KiCad.KiCad",
+          "official_page": "https://downloads.kicad.org/windows/stable/"
         },
         "debian": "kicad",
         "fedora": "kicad",
@@ -93,7 +99,10 @@
       ],
       "packages": {
         "windows": {
-          "winget_id": "GHDL.GHDL"
+          "winget_id": "GHDL.GHDL",
+          "fallback_download_url": "https://github.com/ghdl/ghdl/releases/download/v2.0.0/ghdl-x86_64-w64-mingw32-mcode.zip",
+          "archive_subpath": "GHDL/bin/ghdl.exe",
+          "official_page": "https://github.com/ghdl/ghdl/releases"
         },
         "debian": "ghdl",
         "fedora": "ghdl",
@@ -123,7 +132,8 @@
       ],
       "packages": {
         "windows": {
-          "winget_id": "Verilator.Verilator"
+          "winget_id": "Verilator.Verilator",
+          "official_page": "https://verilator.org/guide/latest/install.html"
         },
         "debian": "verilator",
         "fedora": "verilator",
@@ -153,7 +163,8 @@
       ],
       "packages": {
         "windows": {
-          "winget_id": "OpenModelica.OpenModelica"
+          "winget_id": "OpenModelica.OpenModelica",
+          "official_page": "https://build.openmodelica.org/omc/builds/windows/releases/"
         },
         "debian": "openmodelica",
         "fedora": "openmodelica",

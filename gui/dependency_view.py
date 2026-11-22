@@ -32,6 +32,7 @@ class DependencyView(ctk.CTkScrollableFrame):
         self.dep_checker = dep_checker
         self.on_status_change = on_status_change
         self.action_labels: Dict[str, ctk.CTkLabel] = {}
+        self.btn_map: Dict[str, ctk.CTkButton] = {}
 
         self.grid_columnconfigure(0, weight=1)
 
@@ -103,6 +104,7 @@ class DependencyView(ctk.CTkScrollableFrame):
                 child.destroy()
 
         self.action_labels.clear()
+        self.btn_map.clear()
         deps = self.dep_checker.check_all_dependencies()
 
         has_missing = any(d.status in ["Missing", "Outdated", "Configuration Error"] for d in deps.values())
@@ -187,6 +189,7 @@ class DependencyView(ctk.CTkScrollableFrame):
                 command=lambda p=pkg_name, v=dep.required_version: self._install_single_pkg(p, v)
             )
             btn_install.pack(side="right")
+            self.btn_map[pkg_name] = btn_install
         else:
             ok_chip = ctk.CTkLabel(
                 action_frame,
@@ -201,11 +204,21 @@ class DependencyView(ctk.CTkScrollableFrame):
             ok_chip.pack(side="right")
 
     def _install_single_pkg(self, pkg_name: str, req_ver: str):
+        btn = self.btn_map.get(pkg_name)
+        if btn:
+            btn.configure(state="disabled", text="Installing...")
+
         def task():
-            self.dep_checker.install_python_package(pkg_name, req_ver)
-            self.after(0, self.refresh_dependencies)
-            if self.on_status_change:
-                self.after(0, self.on_status_change)
+            ok = self.dep_checker.install_python_package(pkg_name, req_ver)
+            def done():
+                self.refresh_dependencies()
+                if self.on_status_change:
+                    self.on_status_change()
+                if ok:
+                    mb.showinfo("Dependency Installed", f"Python package '{pkg_name}' has been successfully installed and verified.")
+                else:
+                    mb.showerror("Installation Notice", f"Could not install package '{pkg_name}'.\nPlease check internet connectivity or install manually via 'pip install {pkg_name}'.")
+            self.after(0, done)
 
         threading.Thread(target=task, daemon=True).start()
 
@@ -213,9 +226,20 @@ class DependencyView(ctk.CTkScrollableFrame):
         self.btn_install_all.configure(state="disabled", text="Installing Packages...")
 
         def task():
-            self.dep_checker.install_all_missing()
-            self.after(0, self.refresh_dependencies)
-            if self.on_status_change:
-                self.after(0, self.on_status_change)
+            results = self.dep_checker.install_all_missing()
+            def done():
+                self.btn_install_all.configure(state="normal", text="Install Missing Packages")
+                self.refresh_dependencies()
+                if self.on_status_change:
+                    self.on_status_change()
+                total = len(results)
+                successes = sum(1 for v in results.values() if v)
+                if total == 0:
+                    mb.showinfo("Dependencies", "All required Python dependencies are already installed.")
+                elif successes == total:
+                    mb.showinfo("Dependencies Installed", f"Successfully installed all {total} Python package(s).")
+                else:
+                    mb.showwarning("Partial Installation", f"Successfully installed {successes} of {total} package(s). Check logs for details.")
+            self.after(0, done)
 
         threading.Thread(target=task, daemon=True).start()

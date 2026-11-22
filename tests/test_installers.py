@@ -1,6 +1,7 @@
 """Unit tests for Windows and Linux installers and installation management."""
 
 import pytest
+from pathlib import Path
 from unittest.mock import patch, MagicMock
 from core.installation_manager import InstallationManager
 from core.update_manager import UpdateManager
@@ -101,6 +102,62 @@ def test_linux_installer_apt_success():
         res = installer.install("ngspice", tool_data)
         assert res.success is True
         assert "Successfully installed" in res.message
+
+
+def test_windows_installer_no_winget_guidance():
+    installer = WindowsInstaller()
+    installer.has_winget = False
+
+    with patch.object(installer, "validate_pre_install", return_value=ValidationResult(True, True, True, True, 20.0, 1.0)):
+        tool_data = {
+            "name": "KiCad",
+            "packages": {"windows": {"official_page": "https://downloads.kicad.org/windows/stable/"}}
+        }
+        res = installer.install("kicad", tool_data)
+        assert res.success is False
+        assert "Locate Path" in res.message
+        assert "downloads.kicad.org" in res.message
+
+
+def test_windows_installer_no_winget_archive_fallback():
+    installer = WindowsInstaller()
+    installer.has_winget = False
+
+    mock_res = InstallResult(True, "ngspice", "42", "Installed to path", 2.0)
+    with patch.object(installer, "validate_pre_install", return_value=ValidationResult(True, True, True, True, 20.0, 1.0)), \
+         patch.object(installer, "_download_and_extract_archive", return_value=mock_res) as mock_archive:
+        tool_data = {
+            "name": "Ngspice",
+            "packages": {"windows": {"fallback_download_url": "https://example.com/ngspice.zip"}}
+        }
+        res = installer.install("ngspice", tool_data)
+        assert res.success is True
+        assert mock_archive.called
+
+
+def test_extract_archive_rejects_html_page():
+    installer = WindowsInstaller()
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmpdir:
+        fake_archive = Path(tmpdir) / "download.zip"
+        fake_archive.write_text("<!DOCTYPE html><html><body>Error 404 or countdown</body></html>" + " " * 600)
+        target = Path(tmpdir) / "extracted"
+        target.mkdir()
+        with pytest.raises(ValueError, match="HTML webpage"):
+            installer._extract_archive(fake_archive, target, lambda p, m: None)
+
+
+def test_extract_archive_zip_success():
+    installer = WindowsInstaller()
+    import tempfile, zipfile
+    with tempfile.TemporaryDirectory() as tmpdir:
+        zip_path = Path(tmpdir) / "tool.zip"
+        with zipfile.ZipFile(zip_path, "w") as zf:
+            zf.writestr("test.exe", "binary data " * 100)
+        target = Path(tmpdir) / "extracted"
+        target.mkdir()
+        installer._extract_archive(zip_path, target, lambda p, m: None)
+        assert (target / "test.exe").is_file()
 
 
 def test_installation_manager_verifies_after_completion():
