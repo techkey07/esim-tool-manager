@@ -1,0 +1,127 @@
+{
+  "releases": {
+    "eSim v2.4": {
+      "display_name": "eSim v2.4 (Latest Recommended)",
+      "release_date": "2023-11",
+      "tools": {
+        "ngspice": {
+          "minimum_version": "38",
+          "maximum_version": "43",
+          "recommended_version": "42",
+          "supported_range": ">=38,<=43",
+          "notes": "Ngspice 42 offers verified stability and OSDI mixed-signal integration for eSim 2.4."
+        },
+        "kicad": {
+          "minimum_version": "6.0.0",
+          "maximum_version": "7.9.9",
+          "recommended_version": "6.0.11",
+          "supported_range": ">=6.0.0,<8.0.0",
+          "notes": "KiCad 6.0.11 is the official reference release bundled with eSim 2.4 symbol libraries. KiCad 7.x is supported with warnings; KiCad 8+ changes file formats and is not yet verified."
+        },
+        "ghdl": {
+          "minimum_version": "0.37",
+          "maximum_version": "4.9.9",
+          "recommended_version": "2.0.0",
+          "supported_range": ">=0.37,<5.0.0",
+          "notes": "GHDL v2+ supports mcode and llvm backends for NGHDL mixed-signal simulation."
+        },
+        "verilator": {
+          "minimum_version": "4.028",
+          "maximum_version": "5.030",
+          "recommended_version": "4.228",
+          "supported_range": ">=4.028,<=5.030",
+          "notes": "Verilator 4.228+ recommended for modern SystemVerilog testbenches."
+        },
+        "openmodelica": {
+          "minimum_version": "1.18.0",
+          "maximum_version": "1.24.0",
+          "recommended_version": "1.21.0",
+          "supported_range": ">=1.18.0,<=1.24.0",
+          "notes": "OpenModelica 1.21+ used for OSPIC subcircuit modeling."
+        }
+      }
+    },
+    "eSim v2.3": {
+      "display_name": "eSim v2.3 (Stable)",
+      "release_date": "2022-07",
+      "tools": {
+        "ngspice": {
+          "minimum_version": "34",
+          "maximum_version": "40",
+          "recommended_version": "38",
+          "supported_range": ">=34,<=40",
+          "notes": "Ngspice 38 is the reference simulation backend for eSim 2.3."
+        },
+        "kicad": {
+          "minimum_version": "5.1.0",
+          "maximum_version": "6.0.11",
+          "recommended_version": "5.1.12",
+          "supported_range": ">=5.1.0,<=6.0.11",
+          "notes": "eSim 2.3 specifically references KiCad 5.1 library formats."
+        },
+        "ghdl": {
+          "minimum_version": "0.37",
+          "maximum_version": "3.0.0",
+          "recommended_version": "1.0.0",
+          "supported_range": ">=0.37,<=3.0.0",
+          "notes": "Compatible with NGHDL v1.0."
+        },
+        "verilator": {
+          "minimum_version": "4.028",
+          "maximum_version": "4.228",
+          "recommended_version": "4.038",
+          "supported_range": ">=4.028,<=4.228",
+          "notes": "Verilator 4.x compatible."
+        },
+        "openmodelica": {
+          "minimum_version": "1.16.0",
+          "maximum_version": "1.20.0",
+          "recommended_version": "1.18.0",
+          "supported_range": ">=1.16.0,<=1.20.0",
+          "notes": "OpenModelica 1.18 reference."
+        }
+      }
+    },
+    "eSim v2.2": {
+      "display_name": "eSim v2.2 (Legacy)",
+      "release_date": "2021-03",
+      "tools": {
+        "ngspice": {
+          "minimum_version": "28",
+          "maximum_version": "36",
+          "recommended_version": "34",
+          "supported_range": ">=28,<=36",
+          "notes": "Legacy ngspice releases."
+        },
+        "kicad": {
+          "minimum_version": "4.0.7",
+          "maximum_version": "5.1.12",
+          "recommended_version": "5.1.9",
+          "supported_range": ">=4.0.7,<=5.1.12",
+          "notes": "KiCad 4.0.7 / 5.1.x legacy formats."
+        },
+        "ghdl": {
+          "minimum_version": "0.35",
+          "maximum_version": "1.0.0",
+          "recommended_version": "0.37",
+          "supported_range": ">=0.35,<=1.0.0",
+          "notes": "Legacy GHDL."
+        },
+        "verilator": {
+          "minimum_version": "4.0.0",
+          "maximum_version": "4.038",
+          "recommended_version": "4.028",
+          "supported_range": ">=4.0.0,<=4.038",
+          "notes": "Legacy Verilator."
+        },
+        "openmodelica": {
+          "minimum_version": "1.14.0",
+          "maximum_version": "1.18.0",
+          "recommended_version": "1.16.0",
+          "supported_range": ">=1.14.0,<=1.18.0",
+          "notes": "Legacy OpenModelica."
+        }
+      }
+    }
+  }
+}

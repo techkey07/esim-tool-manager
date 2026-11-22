@@ -1,0 +1,11 @@
+{
+  "selected_esim_release": "eSim v2.4",
+  "theme": "Dark",
+  "dry_run_mode": true,
+  "log_level": "INFO",
+  "custom_tool_paths": {},
+  "auto_scan_on_startup": false,
+  "backup_directory": "config/backups",
+  "verify_after_install": true,
+  "allow_incompatible_install": false
+}

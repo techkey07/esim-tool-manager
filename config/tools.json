@@ -1,0 +1,197 @@
+{
+  "tools": {
+    "ngspice": {
+      "id": "ngspice",
+      "name": "Ngspice",
+      "executable_name": {
+        "windows": "ngspice.exe",
+        "linux": "ngspice"
+      },
+      "category": "Circuit Simulation Engine",
+      "description": "General-purpose circuit simulation engine used for analog, digital, and mixed-signal simulation in eSim.",
+      "version_command": ["--version"],
+      "version_regex": "(?:ngspice-?|version:\\s*)([0-9]+(?:\\.[0-9]+)*)",
+      "windows_search_paths": [
+        "C:\\Spice64\\bin\\ngspice.exe",
+        "C:\\Program Files\\Spice64\\bin\\ngspice.exe",
+        "C:\\Program Files\\KiCad\\bin\\ngspice.exe",
+        "C:\\Program Files\\KiCad\\6.0\\bin\\ngspice.exe",
+        "C:\\Program Files\\KiCad\\7.0\\bin\\ngspice.exe",
+        "C:\\FOSSEE\\eSim\\ngspice\\bin\\ngspice.exe",
+        "C:\\Program Files\\eSim\\ngspice\\bin\\ngspice.exe"
+      ],
+      "linux_search_paths": [
+        "/usr/bin/ngspice",
+        "/usr/local/bin/ngspice",
+        "/opt/ngspice/bin/ngspice"
+      ],
+      "packages": {
+        "windows": {
+          "winget_id": "Ngspice.Ngspice",
+          "fallback_download_url": "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/42/ngspice-42_64.zip/download",
+          "archive_subpath": "Spice64/bin/ngspice.exe"
+        },
+        "debian": "ngspice",
+        "fedora": "ngspice",
+        "arch": "ngspice"
+      },
+      "required": true
+    },
+    "kicad": {
+      "id": "kicad",
+      "name": "KiCad EDA",
+      "executable_name": {
+        "windows": "kicad.exe",
+        "linux": "kicad"
+      },
+      "category": "Schematic & PCB Design Suite",
+      "description": "Electronic design automation suite used for schematic capture and PCB layout within eSim workflows.",
+      "version_command": ["--version"],
+      "version_regex": "(?:kicad\\s+)?([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
+      "windows_search_paths": [
+        "C:\\Program Files\\KiCad\\6.0\\bin\\kicad.exe",
+        "C:\\Program Files\\KiCad\\7.0\\bin\\kicad.exe",
+        "C:\\Program Files\\KiCad\\8.0\\bin\\kicad.exe",
+        "C:\\Program Files\\KiCad\\bin\\kicad.exe",
+        "C:\\FOSSEE\\eSim\\KiCad\\bin\\kicad.exe",
+        "C:\\Program Files\\eSim\\KiCad\\bin\\kicad.exe"
+      ],
+      "linux_search_paths": [
+        "/usr/bin/kicad",
+        "/usr/local/bin/kicad"
+      ],
+      "packages": {
+        "windows": {
+          "winget_id": "KiCad.KiCad"
+        },
+        "debian": "kicad",
+        "fedora": "kicad",
+        "arch": "kicad"
+      },
+      "required": true
+    },
+    "ghdl": {
+      "id": "ghdl",
+      "name": "GHDL (VHDL Simulator)",
+      "executable_name": {
+        "windows": "ghdl.exe",
+        "linux": "ghdl"
+      },
+      "category": "Digital HDL Simulator",
+      "description": "Open-source VHDL simulator required by eSim for NGHDL mixed-signal co-simulation.",
+      "version_command": ["--version"],
+      "version_regex": "(?:GHDL\\s+)?([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
+      "windows_search_paths": [
+        "C:\\Program Files\\GHDL\\bin\\ghdl.exe",
+        "C:\\GHDL\\bin\\ghdl.exe",
+        "C:\\msys64\\mingw64\\bin\\ghdl.exe",
+        "C:\\FOSSEE\\eSim\\GHDL\\bin\\ghdl.exe"
+      ],
+      "linux_search_paths": [
+        "/usr/bin/ghdl",
+        "/usr/local/bin/ghdl"
+      ],
+      "packages": {
+        "windows": {
+          "winget_id": "GHDL.GHDL"
+        },
+        "debian": "ghdl",
+        "fedora": "ghdl",
+        "arch": "ghdl"
+      },
+      "required": false
+    },
+    "verilator": {
+      "id": "verilator",
+      "name": "Verilator (Verilog Simulator)",
+      "executable_name": {
+        "windows": "verilator.exe",
+        "linux": "verilator"
+      },
+      "category": "Digital HDL Simulator",
+      "description": "Fast open-source Verilog and SystemVerilog compiler/simulator for digital verification in eSim.",
+      "version_command": ["--version"],
+      "version_regex": "(?:Verilator\\s+)?([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
+      "windows_search_paths": [
+        "C:\\verilator\\bin\\verilator.exe",
+        "C:\\msys64\\mingw64\\bin\\verilator.exe",
+        "C:\\Program Files\\Verilator\\bin\\verilator.exe"
+      ],
+      "linux_search_paths": [
+        "/usr/bin/verilator",
+        "/usr/local/bin/verilator"
+      ],
+      "packages": {
+        "windows": {
+          "winget_id": "Verilator.Verilator"
+        },
+        "debian": "verilator",
+        "fedora": "verilator",
+        "arch": "verilator"
+      },
+      "required": false
+    },
+    "openmodelica": {
+      "id": "openmodelica",
+      "name": "OpenModelica (OMC)",
+      "executable_name": {
+        "windows": "omc.exe",
+        "linux": "omc"
+      },
+      "category": "Modelica Engine",
+      "description": "OpenModelica compiler used by eSim for OSPIC subcircuit and mathematical modeling.",
+      "version_command": ["--version"],
+      "version_regex": "(?:OpenModelica\\s+(?:Compiler\\s+)?)?([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
+      "windows_search_paths": [
+        "C:\\Program Files\\OpenModelica\\bin\\omc.exe",
+        "C:\\Program Files (x86)\\OpenModelica\\bin\\omc.exe",
+        "C:\\OpenModelica\\bin\\omc.exe"
+      ],
+      "linux_search_paths": [
+        "/usr/bin/omc",
+        "/usr/local/bin/omc"
+      ],
+      "packages": {
+        "windows": {
+          "winget_id": "OpenModelica.OpenModelica"
+        },
+        "debian": "openmodelica",
+        "fedora": "openmodelica",
+        "arch": "openmodelica"
+      },
+      "required": false
+    }
+  },
+  "python_dependencies": {
+    "numpy": {
+      "name": "numpy",
+      "description": "Fundamental package for scientific computing with Python.",
+      "min_version": "1.20.0",
+      "required": true
+    },
+    "scipy": {
+      "name": "scipy",
+      "description": "Scientific computation library for waveform processing and filters.",
+      "min_version": "1.7.0",
+      "required": true
+    },
+    "matplotlib": {
+      "name": "matplotlib",
+      "description": "Comprehensive library for creating static, animated, and interactive plots in eSim.",
+      "min_version": "3.4.0",
+      "required": true
+    },
+    "packaging": {
+      "name": "packaging",
+      "description": "Core utilities for Python package version comparison and parsing.",
+      "min_version": "21.0",
+      "required": true
+    },
+    "requests": {
+      "name": "requests",
+      "description": "HTTP library for fetching package updates and verifying dependencies.",
+      "min_version": "2.25.0",
+      "required": true
+    }
+  }
+}
